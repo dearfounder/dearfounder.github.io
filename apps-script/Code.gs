@@ -1,13 +1,17 @@
 /**
  * Dear Founder with Mario Cedillo: signup collector.
  *
- * Receives signups from the landing page form and appends them to a Google
- * Sheet tab named "Subscribers". Columns:
+ * Receives signups from the landing page form and appends them to the Google
+ * Sheet "Dear Founder Subscribers", tab "Subscribers". Columns:
  *   Timestamp | Email | First Name | Source | User Agent
+ *
+ * Opens the Sheet by ID, so this works whether the script is created from
+ * inside the Sheet (Extensions > Apps Script) or as a standalone project.
  *
  * Setup: see README.md in this folder.
  */
 
+var SPREADSHEET_ID = '1pXF0SZz63DGhK4G-8RjfsyYFbjlfZxzX9SszCSKpAqw';
 var SHEET_NAME = 'Subscribers';
 var HEADERS = ['Timestamp', 'Email', 'First Name', 'Source', 'User Agent'];
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,8 +37,11 @@ function doPost(e) {
     if (isDuplicate_(sheet, email)) {
       return json_({ ok: true, duplicate: true });
     }
-    sheet.appendRow([new Date(), email, firstName, source, userAgent]);
+    sheet.appendRow([new Date(), safe_(email), safe_(firstName), safe_(source), safe_(userAgent)]);
     return json_({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return json_({ ok: false, error: 'server_error' });
   } finally {
     lock.releaseLock();
   }
@@ -50,8 +57,14 @@ function param_(e, name) {
   return String(e.parameter[name]).trim();
 }
 
+// Stops values that start with = + - @ from being treated as spreadsheet formulas.
+function safe_(v) {
+  v = String(v == null ? '' : v);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
 function getSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
@@ -66,7 +79,7 @@ function isDuplicate_(sheet, email) {
   if (last < 2) return false;
   var emails = sheet.getRange(2, 2, last - 1, 1).getValues();
   for (var i = 0; i < emails.length; i++) {
-    if (String(emails[i][0]).trim().toLowerCase() === email) return true;
+    if (String(emails[i][0]).replace(/^'/, '').trim().toLowerCase() === email) return true;
   }
   return false;
 }
