@@ -1,7 +1,7 @@
 # Dear Founder with Mario Cedillo: landing page
 
 Static landing page for the Dear Founder newsletter, hosted free on GitHub Pages:
-https://themariocedillo.github.io/dear-founder/
+https://dearfounder.github.io/
 
 ## Files
 - `index.html`: page content
