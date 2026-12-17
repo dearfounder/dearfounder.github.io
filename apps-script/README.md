@@ -1,9 +1,9 @@
-# Signup backend (Google Apps Script), not deployed yet
+# Signup backend (Google Apps Script), deployed
 
 The Google Sheet **Dear Founder Subscribers** already exists, with a `Subscribers` tab and the header row:
 https://docs.google.com/spreadsheets/d/1pXF0SZz63DGhK4G-8RjfsyYFbjlfZxzX9SszCSKpAqw/edit
 
-The script saves landing page signups into that Sheet. It has **not** been deployed. Nothing is collected until the steps below are done.
+The script saves landing page signups into that Sheet. It is deployed and live, so the steps below are only needed to set it up again.
 
 ## What it does
 - Adds a row to the `Subscribers` tab with: Timestamp, Email, First Name (optional), Source, User Agent.

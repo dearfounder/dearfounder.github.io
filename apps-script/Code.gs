@@ -3,7 +3,7 @@
  *
  * Receives signups from the landing page form and appends them to the Google
  * Sheet "Dear Founder Subscribers", tab "Subscribers". Columns:
- *   Timestamp | Email | First Name | Source | User Agent
+ *   Timestamp | Email | First Name (now stores the full name) | Source | User Agent
  *
  * Opens the Sheet by ID, so this works whether the script is created from
  * inside the Sheet (Extensions > Apps Script) or as a standalone project.
