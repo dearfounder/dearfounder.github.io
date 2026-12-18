@@ -258,8 +258,34 @@ a { color: var(--orange); text-decoration: none; }
 /* ---------- From Mario ---------- */
 .fm-inner { display: grid; gap: 2.25rem; align-items: start; }
 .fm-aside { display: grid; justify-items: start; }
-.portrait { margin: 0 0 1rem; width: 8.5rem; }
-.portrait img { border-radius: 14px; filter: grayscale(.15) contrast(1.02); }
+'.portrait { margin: 0 0 1.1rem; width: 11rem; }
+.portrait picture {
+  position: relative;
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0d0d0d;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 22px 48px -18px rgba(0, 0, 0, .8);
+}
+.portrait picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 55% 35%, rgba(7, 7, 7, 0) 55%, rgba(7, 7, 7, .42) 100%),
+    linear-gradient(180deg, rgba(7, 7, 7, 0) 62%, rgba(7, 7, 7, .5) 100%);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: saturate(.92) contrast(1.03);
+}
 .fm-name { margin: 0; font-family: var(--sans); font-weight: 700; font-size: .9rem; color: var(--text); }
 .fm-role { margin: .1rem 0 0; font-family: var(--sans); font-weight: 500; font-size: .8rem; color: var(--faint); }
 
@@ -289,7 +315,7 @@ a { color: var(--orange); text-decoration: none; }
   .field + .field input:focus, .field + .field input[aria-invalid="true"] { border-radius: 999px; }
   .btn { border-radius: 999px; height: 3.1rem; padding: 0 1.75rem; margin-left: .25rem; }
   .rhythm { grid-template-columns: repeat(2, 1fr); }
-  .portrait { width: 9.5rem; }
+  .portrait { width: 12rem; }
 }
 @media (min-width: 56rem) {
   .hero { padding: 4rem 0 6rem; }
