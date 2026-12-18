@@ -258,7 +258,7 @@ a { color: var(--orange); text-decoration: none; }
 /* ---------- From Mario ---------- */
 .fm-inner { display: grid; gap: 2.25rem; align-items: start; }
 .fm-aside { display: grid; justify-items: start; }
-'.portrait { margin: 0 0 1.1rem; width: 11rem; }
+.portrait { margin: 0 0 1.1rem; width: 11rem; }
 .portrait picture {
   position: relative;
   display: block;
